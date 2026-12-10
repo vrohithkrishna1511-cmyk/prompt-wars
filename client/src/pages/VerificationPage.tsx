@@ -1,10 +1,10 @@
-import { useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { AlertTriangle, CheckCircle2, KeyRound, ShieldCheck, XCircle } from 'lucide-react';
 import { DashboardLayout } from '../components/layout/DashboardLayout';
 import { EmptyState, GlassCard, SkeletonCard } from '../components/ui/Primitives';
 import { apiRequest } from '../lib/api';
 import { engineLabel } from '../lib/utils';
-import type { VerificationSession } from '../types';
+import type { VerificationQuestion, VerificationSession } from '../types';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 
@@ -151,7 +151,7 @@ export function VerificationPage() {
 
                 {/* Questions */}
                 <div className="space-y-4">
-                  {s.questions.map((q, idx) => (
+                  {s.questions.map((q: VerificationQuestion, idx: number) => (
                     <div
                       key={q._id}
                       className="p-4 rounded-2xl bg-[#FFF4E5] dark:bg-[#181512] border border-[#E8DCCB] dark:border-[#3A322B] space-y-2"
@@ -172,7 +172,9 @@ export function VerificationPage() {
                         <textarea
                           rows={2}
                           value={answerDrafts[s._id]?.[q._id] ?? q.claimantAnswer ?? ''}
-                          onChange={(e) => handleAnswerChange(s._id, q._id, e.target.value)}
+                          onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) =>
+                            handleAnswerChange(s._id, q._id, e.target.value)
+                          }
                           placeholder="Enter your private ownership detail..."
                           className="w-full px-3 py-2 rounded-xl bg-white dark:bg-[#221E1A] border border-[#202020] text-sm"
                         />
@@ -204,7 +206,7 @@ export function VerificationPage() {
                     <p className="font-medium">{s.aiAssessment}</p>
                     {s.suspiciousFlags?.length > 0 && (
                       <div className="pt-1 text-[#F0445E] font-bold space-y-1">
-                        {s.suspiciousFlags.map((flag) => (
+                        {s.suspiciousFlags.map((flag: string) => (
                           <p key={flag} className="flex items-center gap-1.5">
                             <AlertTriangle className="w-3.5 h-3.5 shrink-0" /> {flag}
                           </p>
